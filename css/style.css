@@ -1,0 +1,103 @@
+/* The toolbar popup, in the extension's own look: near-black with the Awin flame's
+   colours (amber, orange, red, sampled from assets/awin-logo.png).
+   Always dark, in light and dark mode alike, like the icon. */
+:root {
+  color-scheme: dark;
+  --bg: #111; --card: #1b1b1b; --raised: #232323; --line: #2e2e2e;
+  --text: #f3f3f3; --muted: #a6a6a6; --ink: #1a0b00;   /* --ink: text on the flame */
+  --amber: #fca800; --orange: #fc6000; --red: #f01824;
+  --flame: linear-gradient(90deg, var(--amber), var(--orange) 55%, var(--red));
+  --accent: #ff7a1f;                                   /* links and outlines on the dark */
+  --ok: #4cc38a; --warn: #fcb400; --bad: #ff5a5f;
+  /* the four tools: flame shades, from the scan to the review */
+  --moonfill: #fcb400; --checklist: #fc8a00; --setup: #fc5400; --review: #f01824;
+}
+
+* { box-sizing: border-box; }
+body {
+  width: 360px; margin: 0; padding: 0 12px 12px;
+  background: var(--bg); color: var(--text);
+  font: 13px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+h1, h2, p { margin: 0; }
+.muted { color: var(--muted); }
+button:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* header: the icon, the name, the version, and a flame stripe under it */
+.top {
+  position: relative; display: flex; align-items: center; gap: 10px;
+  margin: 0 -12px 12px; padding: 12px 14px 13px;
+  background: radial-gradient(120% 140% at 0% 0%, #2a1408 0%, #161010 45%, #0b0b0b 100%);
+}
+.top::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: var(--flame); }
+.logo { width: 44px; height: 44px; flex: none; border-radius: 11px; box-shadow: 0 0 0 2px rgba(252, 96, 0, .55), 0 0 12px rgba(252, 96, 0, .35); }
+.name { display: grid; flex: 1; min-width: 0; }
+.name h1 { font-size: 18px; font-weight: 800; letter-spacing: .2px; }
+.name .muted { font-size: 11px; text-transform: uppercase; letter-spacing: 1.2px; color: var(--accent); }
+.version {
+  font-size: 11px; font-weight: 700; color: var(--amber);
+  border: 1px solid rgba(252, 168, 0, .45); border-radius: 999px; padding: 1px 8px;
+}
+
+/* cards */
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 10px; }
+.card h2 { font-size: 12px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .8px; margin-bottom: 8px; }
+
+/* the four tools */
+.tools { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.tools li {
+  display: grid; padding: 6px 8px 6px 10px; border-radius: 6px;
+  background: var(--raised); border-left: 4px solid var(--tool);
+}
+.tools b { font-weight: 700; }
+.tools span { color: var(--muted); font-size: 12px; }
+.tools i { font-style: normal; font-weight: 700; color: var(--text); }
+
+/* Moonpull scans (popup.js) */
+.scans-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.scans-head h2 { margin: 0; }
+button { font: inherit; cursor: pointer; }
+.link-btn, .job .act {
+  border: 1px solid var(--accent); border-radius: 6px; background: transparent; color: var(--accent);
+  font-size: 12px; font-weight: 700; padding: 2px 10px;
+}
+.link-btn:hover, .job .act:hover { background: rgba(255, 122, 31, .12); }
+.job {
+  position: relative; background: var(--raised); border-radius: 8px; padding: 8px 28px 8px 10px;
+  margin-bottom: 8px; border-left: 4px solid var(--orange); font-size: 12px; line-height: 1.5;
+}
+.job.ok { border-left-color: var(--ok); }
+.job.warn { border-left-color: var(--warn); }
+.job.bad { border-left-color: var(--bad); }
+.job b { font-weight: 700; color: var(--muted); }
+.job .status { font-weight: 700; }
+.job.busy .status { color: var(--accent); }
+.job.ok .status { color: var(--ok); }
+.job.warn .status { color: var(--warn); }
+.job.bad .status { color: var(--bad); }
+.job .when { color: var(--muted); }
+.job .dismiss { position: absolute; top: 2px; right: 6px; border: none; background: none; font-size: 16px; color: var(--muted); }
+.job .dismiss:hover { color: var(--text); }
+.job .act { margin: 6px 6px 0 0; }
+.job .act.primary { background: var(--flame); color: var(--ink); border-color: transparent; }
+.job summary { cursor: pointer; color: var(--accent); }
+.job pre { margin: 4px 0 0; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.empty { color: var(--muted); font-size: 12px; }
+#clearBtn { margin-top: 4px; }
+
+/* a newer version */
+.update { border-color: var(--accent); }
+.update h2 { color: var(--amber); }
+.update summary { cursor: pointer; color: var(--accent); }
+.update pre { margin: 4px 0 0; max-height: 160px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; font: inherit; }
+.update .error { color: var(--bad); }
+.update .primary { margin-top: 8px; }
+
+/* footer */
+footer { display: grid; gap: 8px; }
+footer .primary, .update .primary {
+  width: 100%; padding: 7px 14px; border-radius: 8px; border: none;
+  background: var(--flame); color: var(--ink); font-weight: 800; letter-spacing: .3px;
+}
+footer .primary:hover, .update .primary:hover { filter: brightness(1.08); }
+.credits { color: var(--muted); font-size: 11px; text-align: center; }

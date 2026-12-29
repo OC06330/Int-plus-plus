@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Int++</title>
+<meta name="color-scheme" content="dark">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <img class="logo" src="assets/intpp128.png" alt="">
+    <div class="name">
+      <h1>Int++</h1>
+      <span class="muted">Awin integrations</span>
+    </div>
+    <span class="version"></span>
+  </header>
+
+  <!-- A newer version (popup.js, autofill/update.js) -->
+  <section id="update" class="card update" hidden>
+    <h2></h2>
+    <p class="how"></p>
+    <details><summary>What's new</summary><pre></pre></details>
+    <p class="error" role="alert"></p>
+    <button class="primary"></button>
+  </section>
+
+  <!-- The four tools, and the button that starts each one -->
+  <section class="card">
+    <h2>On an Implementation record</h2>
+    <ul class="tools">
+      <li style="--tool: var(--moonfill)"><b>🌙 Moonpull scan</b><span><i>🌙 Submit Moonpull form</i>: scan, post to Chatter, fill the scan fields</span></li>
+      <li style="--tool: var(--checklist)"><b>📋 Technical Checklist</b><span><i>Checklist Autofill</i> panel: fill the agreed answers and save</span></li>
+      <li style="--tool: var(--setup)"><b>🚀 New Implementation</b><span><i>🚀 New Implementation</i>: set the programme up in the Awin UI</span></li>
+      <li style="--tool: var(--review)"><b>🔎 Internal Review</b><span><i>🔎 IR</i>: check and fix the setup, then report to Chatter</span></li>
+    </ul>
+  </section>
+
+  <!-- Moonpull scans in progress / history (popup.js) -->
+  <section class="card scans">
+    <div class="scans-head">
+      <h2 id="title">Moonpull scans</h2>
+      <button id="historyBtn" class="link-btn">History</button>
+    </div>
+    <div id="jobs"></div>
+    <p id="empty" class="empty"></p>
+    <button id="clearBtn" class="link-btn" style="display:none">Clear history</button>
+  </section>
+
+  <!-- The last 3 setups and their Chatter notes (popup.js, saved by autofill/setup/background.js) -->
+  <section class="card">
+    <h2>Last 3 setups</h2>
+    <div id="setups"></div>
+    <p id="noSetups" class="empty">No setups yet. Click “🚀 New Implementation” on a Salesforce record.</p>
+  </section>
+
+  <footer>
+    <button id="settingsBtn" class="primary">Settings</button>
+    <p class="credits">Moonfill by Rodier Sangibala · Internal Review by Kaio Da Mota · Checklist Autofill and AutoSetup by Oscar Coleman</p>
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
